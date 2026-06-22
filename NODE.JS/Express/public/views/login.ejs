@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Přihlášení</title>
+    <link rel="stylesheet" href="/styles/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Přihlášení</h1>
+        <% if (locals.error) { %>
+            <p class="error-msg"><%= error %></p>
+        <% } %>
+        <form action="/login" method="POST">
+            <input type="text" name="username" placeholder="Uživatelské jméno" required>
+            <input type="password" name="password" placeholder="Heslo" required>
+            <input type="submit" value="Přihlásit">
+        </form>
+        <div class="links">
+            <a href="/" style="font-size: 0.8rem; color: #777;">Zpět na úvod</a>
+        </div>
+    </div>
+</body>
+</html>

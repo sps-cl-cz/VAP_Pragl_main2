@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hlavní stránka</title>
+    <link rel="stylesheet" href="/styles/style.css">
+    <script src="scripts/index.js" defer></script>
+    
+    <% if (locals.user && user.background) { %>
+    <style>
+        body {
+            background-image: url('/uploads/<%= user.background %>');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+        }
+    </style>
+    <% } %>
+</head>
+<body>
+    <div class="container">
+        <% if (locals.user) {%>
+            <h1>Vítej, <%= user.username %>!</h1>
+            
+            <form id="upload-form" action="/upload" method="POST" enctype="multipart/form-data" style="align-items: center;">
+                <img id="user-image" src="/uploads/<%= user.image %>" alt="Profilovka" style="width: 150px; height: 150px; border-radius: 50%; background-color: #ddd; object-fit: cover; cursor: pointer; border: 3px solid #1a73e8; margin: 0 auto;">
+                <input id="image-input" type="file" name="image" accept="image/*" style="display: none;">
+            </form>
+            
+            <div class="links">
+                <a href="/changepassword" class="btn">Změna hesla</a>
+                <a href="/logout" class="btn">Odhlásit</a>
+            </div>
+
+            <hr style="margin: 20px 0; border: none; border-top: 1px solid #ddd;">
+            
+            <h3 style="margin-bottom: 10px; color: #333; font-size: 1.1rem;">Nastavení pozadí</h3>
+            <form id="bg-form" action="/upload-background" method="POST" enctype="multipart/form-data">
+                <input id="bg-input" type="file" name="background" accept="image/*" style="display: none;">
+                <button id="bg-button" type="button" class="btn">Změnit pozadí</button>
+            </form>
+
+        <% } else { %>
+            <h1>Vítejte</h1>
+            <p>Nejprve se zaregistrujte anebo přihlašte</p>
+            <div class="links">
+                <a href="/register" class="btn">Registrace</a>
+                <a href="/login" class="btn">Přihlášení</a>
+            </div>
+        <% } %>
+    </div>
+</body>
+</html>
